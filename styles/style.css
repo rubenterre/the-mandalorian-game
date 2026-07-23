@@ -374,3 +374,150 @@ h1 {
     font-size: 1.2rem;
   }
 }
+
+/* ============================================= */
+/* Tabla de puntuaciones (Top 10) y marcador     */
+/* ============================================= */
+
+:root {
+  --color-danger: #b91c1c;
+}
+
+.game-stats {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.game-stats__item {
+  font-family: var(--font-secondary);
+  font-size: 1.15rem;
+  text-shadow: 0px 4px 8px black;
+  background: var(--color-primary);
+  border: 3px solid var(--color-secondary);
+  border-radius: 20px;
+  padding: 0.45rem 1rem;
+  min-width: 150px;
+  text-align: center;
+}
+
+.game-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0.5rem 0 1rem;
+}
+
+#showScores {
+  color: var(--color-secondary);
+  border: 3px solid var(--color-secondary);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 2rem;
+  padding: 5px 2rem;
+  margin: 1rem 0px;
+  background: var(--color-primary);
+}
+
+#showScores:hover,
+#showScores:active {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+  border: 3px solid var(--color-primary);
+}
+
+/* El modal del ranking necesita permitir scroll cuando la tabla es larga */
+.modal__container--scores {
+  width: min(92vw, 520px);
+  max-height: 85vh;
+  overflow-y: auto;
+  gap: 0.75rem;
+}
+
+.modal__text {
+  color: var(--color-secondary);
+  font-family: var(--font-secondary);
+  font-size: 1rem;
+  text-align: center;
+  margin: 0.15rem 0;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.modal__container--scores .modal__button {
+  font-size: 1.3rem;
+  padding: 8px 1.4rem;
+  margin: 0.3rem 0px;
+}
+
+.modal__button--secondary {
+  background: var(--color-danger);
+}
+
+.scoreboard {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.scoreboard__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-secondary);
+  color: var(--color-secondary);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.scoreboard__table th,
+.scoreboard__table td {
+  border: 1px solid rgba(226, 195, 186, 0.4);
+  padding: 0.65rem;
+  text-align: center;
+}
+
+.scoreboard__table th {
+  background: rgba(226, 195, 186, 0.12);
+}
+
+@media (max-width: 600px) {
+  .game-stats {
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .game-stats__item {
+    font-size: 1rem;
+    min-width: 135px;
+  }
+
+  .game-actions {
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  #showScores {
+    font-size: 1.5rem;
+    padding: 5px 1.5rem;
+  }
+
+  .modal__container--scores .modal__button {
+    font-size: 1.1rem;
+    padding: 6px 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .game-stats__item {
+    min-width: 120px;
+    padding: 0.35rem 0.75rem;
+  }
+}
