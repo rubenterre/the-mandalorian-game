@@ -10,25 +10,19 @@
     <meta name="author" content="Rubén Terré" />
 
     <link rel="stylesheet" href="./styles/style.css" />
-
-    <!-- Configuración General PWA -->
     <link rel="manifest" href="manifest.json" />
 
-    <!-- Meta tags PWA -->
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-
     <meta
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
 
-    <!-- Favicons -->
     <link rel="shortcut icon" href="./favicons/favicon_16x16@1x.png" />
     <link
       rel="apple-touch-icon"
@@ -63,6 +57,7 @@
         type="video/mp4"
       />
     </video>
+
     <main class="main">
       <div class="hero">
         <div class="hero__container">
@@ -81,9 +76,20 @@
 
         <h3 class="hero__h3">Juego de memoria</h3>
       </div>
-      <button id="restart">Reiniciar ↩︎</button>
+
+      <div class="game-stats" aria-label="Marcador de partida">
+        <p class="game-stats__item">Tiempo: <span id="timer">00:00</span></p>
+        <p class="game-stats__item">Movimientos: <span id="moves">0</span></p>
+      </div>
+
+      <div class="game-actions">
+        <button id="restart" type="button">Reiniciar ↩︎</button>
+        <button id="showScores" type="button">Top 10 ★</button>
+      </div>
+
       <div class="game-board" id="gameBoard"></div>
     </main>
+
     <footer class="footer">
       <p class="footer__p">
         Hecho con ♥️ para Icía por
@@ -97,6 +103,7 @@
     </footer>
 
     <div id="modal" class="modal"></div>
-    <script src="./js/script.js"></script>
+<script src="./main.js"></script>
+<script src="./js/script.js"></script>
   </body>
 </html>
